@@ -75,6 +75,18 @@ export const PAGE_SUGGESTED_QUESTIONS: Record<PageId, string[]> = {
     'How does this layer onto an existing data platform?',
     'What deployment options are supported?',
   ],
+  profile: [
+    'Which machines require attention?',
+    'Which maintenance actions should be prioritised?',
+    'What can reduce downtime?',
+    'How can production throughput improve?',
+  ],
+  settings: [
+    'Why does Level 2 behaviour detection flag combined drift?',
+    'Which abnormal patterns were identified?',
+    'What can reduce downtime?',
+    'What proposed connectors link existing systems?',
+  ],
 };
 
 export const PAGE_CONTEXT_LABELS: Record<PageId, string> = {
@@ -88,6 +100,8 @@ export const PAGE_CONTEXT_LABELS: Record<PageId, string> = {
   assistant: 'Investigation Assistant',
   connectors: 'System Connectors',
   architecture: 'Integration Architecture',
+  profile: 'User Profile',
+  settings: 'Application Settings',
 };
 
 export function buildStructuredAnswer(

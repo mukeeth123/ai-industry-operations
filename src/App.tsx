@@ -9,6 +9,8 @@ import { IntegrationArchitecture } from './pages/IntegrationArchitecture';
 import { MaintenanceIntelligence } from './pages/MaintenanceIntelligence';
 import { OperationsOverview } from './pages/OperationsOverview';
 import { ProductionAnalytics } from './pages/ProductionAnalytics';
+import { ProfilePage } from './pages/ProfilePage';
+import { SettingsPage } from './pages/SettingsPage';
 import { SimulationCentre } from './pages/SimulationCentre';
 import { SystemConnectors } from './pages/SystemConnectors';
 
@@ -36,6 +38,10 @@ const PageRouter: React.FC = () => {
       return <SystemConnectors />;
     case 'architecture':
       return <IntegrationArchitecture />;
+    case 'profile':
+      return <ProfilePage />;
+    case 'settings':
+      return <SettingsPage />;
     default:
       return <OperationsOverview />;
   }

@@ -8,7 +8,25 @@ export type PageId =
   | 'simulation'
   | 'assistant'
   | 'connectors'
-  | 'architecture';
+  | 'architecture'
+  | 'profile'
+  | 'settings';
+
+export interface UserProfile {
+  displayName: string;
+  roleTitle: string;
+  department: string;
+  shift: string;
+  contactNote: string;
+  receiveCriticalAlerts: boolean;
+  receiveBehaviourDriftAlerts: boolean;
+}
+
+export interface AppPreferences {
+  showTechnicalTooltips: boolean;
+  showAlertCountBadges: boolean;
+  autoSyncAssistantContext: boolean;
+}
 
 export type MachineStatus = 'Operational' | 'At Risk' | 'Stopped';
 

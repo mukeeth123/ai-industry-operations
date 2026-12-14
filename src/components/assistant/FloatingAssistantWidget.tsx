@@ -14,6 +14,7 @@ export const FloatingAssistantWidget: React.FC = () => {
     simulationState,
     selectedMachineId,
     selectedIncidentId,
+    appPreferences,
   } = useApplication();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -24,8 +25,10 @@ export const FloatingAssistantWidget: React.FC = () => {
 
   // Automatically sync suggested question when navigating between pages
   useEffect(() => {
-    setActiveQuestion(PAGE_SUGGESTED_QUESTIONS[activePage][0]);
-  }, [activePage]);
+    if (appPreferences.autoSyncAssistantContext) {
+      setActiveQuestion(PAGE_SUGGESTED_QUESTIONS[activePage][0]);
+    }
+  }, [activePage, appPreferences.autoSyncAssistantContext]);
 
   // Scroll answer view to top whenever the active question changes
   useEffect(() => {

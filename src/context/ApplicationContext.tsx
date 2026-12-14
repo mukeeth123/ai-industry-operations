@@ -8,6 +8,7 @@ import {
   SimulationStateOutput,
 } from '../engine/simulationEngine';
 import {
+  AppPreferences,
   Machine,
   OperatingThresholds,
   PageId,
@@ -15,7 +16,24 @@ import {
   ROIInputs,
   SensorReadings,
   SimulationScenarioId,
+  UserProfile,
 } from '../types';
+
+const DEFAULT_USER_PROFILE: UserProfile = {
+  displayName: 'Operations Lead',
+  roleTitle: 'Plant Engineering',
+  department: 'Manufacturing Operations',
+  shift: 'Shift A (06:00 – 14:00)',
+  contactNote: 'Plant Control Desk — Unit 01',
+  receiveCriticalAlerts: true,
+  receiveBehaviourDriftAlerts: true,
+};
+
+const DEFAULT_APP_PREFERENCES: AppPreferences = {
+  showTechnicalTooltips: true,
+  showAlertCountBadges: true,
+  autoSyncAssistantContext: true,
+};
 
 interface ApplicationContextValue {
   activePage: PageId;
@@ -44,6 +62,10 @@ interface ApplicationContextValue {
   navigateToMachine: (machineId: string) => void;
   navigateToIncident: (incidentId: string) => void;
   lastSimulationTimestamp: string;
+  userProfile: UserProfile;
+  updateUserProfile: (next: Partial<UserProfile>) => void;
+  appPreferences: AppPreferences;
+  updateAppPreferences: (next: Partial<AppPreferences>) => void;
 }
 
 const ApplicationContext = createContext<ApplicationContextValue | undefined>(undefined);
@@ -71,6 +93,8 @@ export const ApplicationProvider: React.FC<{ children: React.ReactNode }> = ({
   >({});
   const [roiInputs, setRoiInputs] = useState<ROIInputs>(DEFAULT_ROI_INPUTS);
   const [lastSimulationTimestamp, setLastSimulationTimestamp] = useState<string>('Initial Baseline');
+  const [userProfile, setUserProfile] = useState<UserProfile>(DEFAULT_USER_PROFILE);
+  const [appPreferences, setAppPreferences] = useState<AppPreferences>(DEFAULT_APP_PREFERENCES);
 
   const simulationState = useMemo(
     () =>
@@ -173,6 +197,14 @@ export const ApplicationProvider: React.FC<{ children: React.ReactNode }> = ({
     setActivePage('downtime');
   };
 
+  const updateUserProfile = (next: Partial<UserProfile>) => {
+    setUserProfile((prev) => ({ ...prev, ...next }));
+  };
+
+  const updateAppPreferences = (next: Partial<AppPreferences>) => {
+    setAppPreferences((prev) => ({ ...prev, ...next }));
+  };
+
   return (
     <ApplicationContext.Provider
       value={{
@@ -198,6 +230,10 @@ export const ApplicationProvider: React.FC<{ children: React.ReactNode }> = ({
         navigateToMachine,
         navigateToIncident,
         lastSimulationTimestamp,
+        userProfile,
+        updateUserProfile,
+        appPreferences,
+        updateAppPreferences,
       }}
     >
       {children}

@@ -8,7 +8,9 @@ import {
   MessageSquareText,
   Network,
   Plug,
+  Settings,
   Sliders,
+  User,
   Wrench,
   X,
 } from 'lucide-react';
@@ -28,7 +30,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) => {
-  const { activePage, setActivePage, simulationState } = useApplication();
+  const { activePage, setActivePage, simulationState, appPreferences } = useApplication();
 
   const openRecommendationsCount = simulationState.recommendations.filter(
     (r) => r.status === 'Open' && r.priority !== 'Scheduled'
@@ -171,20 +173,53 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                   </span>
                   <span className="truncate">{item.label}</span>
                 </span>
-                {item.badge !== undefined && item.badge > 0 && (
-                  <span
-                    className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#23303E] text-[#CBD5E1]'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                )}
+                {appPreferences.showAlertCountBadges &&
+                  item.badge !== undefined &&
+                  item.badge > 0 && (
+                    <span
+                      className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#23303E] text-[#CBD5E1]'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
               </button>
             );
           })}
+
+          <div className="pt-3 mt-3 border-t border-[#23303E] space-y-0.5">
+            <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+              Workspace
+            </div>
+            {(
+              [
+                { id: 'profile', label: 'User Profile', icon: <User className="h-4 w-4" /> },
+                { id: 'settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
+              ] as const
+            ).map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelect(item.id)}
+                  className={`flex w-full items-center gap-2.5 rounded px-2.5 py-2 text-left text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#16845B] text-white'
+                      : 'text-[#CBD5E1] hover:bg-[#1F2C39] hover:text-white'
+                  }`}
+                >
+                  <span className={isActive ? 'text-white' : 'text-[#94A3B8]'}>
+                    {item.icon}
+                  </span>
+                  <span className="truncate">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </nav>
 
         <div className="border-t border-[#23303E] px-4 py-3 text-[11px] text-[#94A3B8]">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useApplication } from '../../context/ApplicationContext';
 import { MetricTooltip } from './MetricTooltip';
 
 interface KpiCardProps {
@@ -18,6 +19,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   tone = 'default',
   icon,
 }) => {
+  const { appPreferences } = useApplication();
   const accentColor =
     tone === 'healthy'
       ? 'text-[#16A36A]'
@@ -32,7 +34,9 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-[#667085] flex items-center">
           {label}
-          {tooltip && <MetricTooltip text={tooltip} />}
+          {tooltip && appPreferences.showTechnicalTooltips && (
+            <MetricTooltip text={tooltip} />
+          )}
         </span>
         {icon && <span className="text-[#667085]">{icon}</span>}
       </div>
